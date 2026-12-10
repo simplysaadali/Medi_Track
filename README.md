@@ -1,188 +1,135 @@
-![MediTrack Banner](https://capsule-render.vercel.app/api?type=waving&color=eb5e28&height=180&section=header&text=MediTrack&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38)
+<div align="center">
 
-**Stack Used:**
+![Medi Track banner](https://capsule-render.vercel.app/api?type=waving&color=0:0F2027&height=210&section=header&text=Medi%20Track&fontSize=68&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Healthcare%20appointment%20management&descSize=20&descAlignY=56&descAlign=50)
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
-[![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)](https://redux-toolkit.js.org/)
-[![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)](https://axios-http.com/)
-[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+# Medi Track
+
+**A secure, full-stack clinic portal for patients and staff**
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_App-14B8A6?style=for-the-badge&logo=vercel&logoColor=white)](https://medi-track-blue-sigma.vercel.app)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=0F172A)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white)](https://mongoosejs.com/)
-[![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
-[![bcryptjs](https://img.shields.io/badge/bcryptjs-003B57?style=for-the-badge)](https://www.npmjs.com/package/bcryptjs)
 
-## Clinic Appointment Portal
+</div>
 
-> A focused digital front desk for turning appointment requests into clear, trackable clinic decisions.
+Medi Track connects patients with a clear appointment workflow while giving clinic staff a protected view of the full schedule. Patients can register, log in, request appointments, review their status, and reset their password. Staff can review all appointments and confirm or cancel requests.
 
-MediTrack connects two everyday workflows in one small, secure portal: patients request care and follow progress, while staff review the shared schedule and act on each request.
+<div align="center">
+  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/Dashboard.png" alt="Medi Track dashboard" width="900">
+</div>
 
-| Patient workspace | Staff workspace |
+---
+
+## Features
+
+### For patients
+
+- Create an account and sign in securely
+- Request an appointment with a doctor, date, time, and reason
+- View personal appointment history and current status
+- Cancel appointments that belong to them
+- Recover a forgotten password using a time-limited reset token
+
+### For clinic staff
+
+- View the clinic-wide appointment queue
+- Confirm or cancel appointment requests
+- Work through patient name, reason, doctor, and appointment details
+- Access staff features only when the server verifies the staff role
+
+### Security
+
+- Passwords hashed with `bcryptjs`
+- JWT authentication stored in an HttpOnly cookie
+- Server-side authentication and role checks
+- Protected frontend routes
+- Helmet security headers
+- MongoDB query sanitization
+- Authentication route rate limiting
+- Credentialed CORS configuration
+
+---
+
+## Technology Stack
+
+| Area | Technologies |
 | --- | --- |
-| Create, review, and cancel appointment requests | Review the full clinic queue and update request status |
+| Frontend | React 18, Vite, React Router, Redux Toolkit, Axios |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens, HttpOnly cookies, bcryptjs |
+| Security | Helmet, express-rate-limit, express-mongo-sanitize |
+| Deployment | Vercel |
 
-<p align="center">
-  <strong>Patients request care. Staff make decisions. Everyone sees what happens next.</strong>
-</p>
+---
 
-<p align="center">
-  <a href="#getting-started">Quick start</a> ·
-  <a href="#product-tour">Screenshots</a> ·
-  <a href="#api-overview">API</a> ·
-  <a href="#troubleshooting">Troubleshooting</a>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/Dashboard.png" alt="MediTrack patient dashboard" width="880">
-</p>
-
-<p align="center"><em>The patient dashboard is the starting point for a request that becomes a staff decision.</em></p>
-
-## The Product In One Minute
-
-| | Capability | What it does |
-| --- | --- | --- |
-| **01** | Secure access | Cookie-based authentication, protected routes, and role-based staff access |
-| **02** | Appointment requests | Patients submit a doctor, reason, and preferred date and time |
-| **03** | Shared visibility | Staff see every request while patients see only their own appointments |
-| **04** | Clear decisions | Staff confirm or cancel requests; status is reflected in the patient view |
-| **05** | Recovery built in | Password reset tokens are hashed and expire after 15 minutes |
-
-### Two roles, one shared truth
-
-| Patient | Staff |
-| --- | --- |
-| Requests an appointment with the doctor, reason, and preferred time. | Sees the clinic-wide queue with patient details and scheduled times. |
-| Tracks whether the request is `requested`, `confirmed`, or `cancelled`. | Moves a request forward with a clear Confirm or Cancel action. |
-| Controls only their own appointments. | Gets access only when the server verifies the `staff` role. |
-
-## The Request Lifecycle
+## Application Flow
 
 ```mermaid
 flowchart LR
-  A[Login] --> B[Dashboard]
-  B --> C[My appointments]
-  C --> D[Request appointment]
-  D --> E[(MongoDB)]
-  E --> F[Staff clinic schedule]
-  F --> G{Decision}
-  G --> H[Confirmed]
-  G --> I[Cancelled]
-  classDef screen fill:#252422,color:#fffcf2,stroke:#eb5e28,stroke-width:2px;
-  classDef data fill:#d1e8d1,color:#2d5a2d,stroke:#2f855a,stroke-width:2px;
-  class A,B,C,D,F,G screen;
-  class E,H,I data;
+    A[Patient or Staff Login] --> B[JWT Session Cookie]
+    B --> C[Protected React Routes]
+    C --> D[Appointment Request]
+    D --> E[(MongoDB)]
+    E --> F[Staff Schedule]
+    F --> G{Staff Decision}
+    G --> H[Confirmed]
+    G --> I[Cancelled]
+    E --> J[Patient Status View]
+
+    style A fill:#0F766E,color:#FFFFFF,stroke:#0F766E
+    style B fill:#14B8A6,color:#FFFFFF,stroke:#14B8A6
+    style E fill:#5E60CE,color:#FFFFFF,stroke:#5E60CE
+    style F fill:#14B8A6,color:#FFFFFF,stroke:#14B8A6
+    style H fill:#22C55E,color:#FFFFFF,stroke:#22C55E
+    style I fill:#EF4444,color:#FFFFFF,stroke:#EF4444
 ```
 
-| Stage | Screen | Responsibility |
-| --- | --- | --- |
-| **1** | **Login** | Authenticate the patient or staff member and restore the session on reload |
-| **2** | **Dashboard** | Enter a doctor, reason, and preferred appointment time |
-| **3** | **My appointments** | Track personal requests, statuses, and cancellations |
-| **4** | **Staff clinic schedule** | Review the full queue and confirm or cancel requests |
-
-Every request begins as `requested`, travels through the API into MongoDB, and returns to the appropriate workspace as its status changes. The patient and staff screens are two views of the same appointment record, not disconnected workflows.
-
-## What Is Included
-
-### Patient experience
-
-- Cookie-based sign in and session restoration
-- Appointment request form with date and time
-- Personal appointment history
-- Cancellation of owned requests
-- Forgot-password and reset-password flows
-
-### Clinic operations
-
-- Staff-only clinic schedule
-- Patient details alongside each request
-- Confirm and cancel actions with visible statuses
-- Server-side role enforcement in addition to route guards
-
-### Security foundation
-
-- HttpOnly JWT cookies
-- Centralized unauthorized-response handling
-- Helmet security headers
-- MongoDB query sanitization
-- Rate limiting for authentication endpoints
-- Credentialed CORS configuration
-
-## Architecture At A Glance
-
-```mermaid
-flowchart TB
-  UI[React UI<br/>Routes + Screens] --> STATE[Redux Toolkit<br/>Auth + appointments]
-  STATE --> API[Axios API client<br/>withCredentials]
-  API --> SERVER[Express API]
-  SERVER --> AUTH[JWT + role middleware]
-  SERVER --> DATA[(MongoDB / Mongoose)]
-  AUTH --> DATA
-```
-
-The frontend owns presentation and request state. The API owns authentication, authorization, validation boundaries, and persistence. The database remains the source of truth, so a reload or a second browser tab can restore the current session and appointment data.
-
-## Engineering Notes
-
-- **Session continuity:** the JWT lives in an HttpOnly cookie; the app restores user state through `/api/auth/me` instead of trusting browser storage.
-- **Least privilege:** patients can access only their own appointments, while staff access is checked again on the server.
-- **One decision path:** appointment status changes use the same API record that appears in both patient and staff views.
-- **Failure visibility:** API errors are surfaced in the relevant screen instead of leaving an empty table with no explanation.
-
-## Techn Stack
-
-| Layer | Technology |
-| --- | --- |
-| Frontend | React, Vite, React Router, Redux Toolkit, Axios |
-| Backend | Node.js, Express |
-| Database | MongoDB with Mongoose |
-| Authentication | JWT in an HttpOnly cookie, bcryptjs |
-| Security | Helmet, express-rate-limit, express-mongo-sanitize |
+---
 
 ## Project Structure
 
 ```text
 Medi_Track/
 ├── client/
-│   └── src/
-│       ├── api/axios.js                 # Axios client and 401 handling
-│       ├── app/store.js                 # Redux store
-│       ├── components/Navbar.jsx        # Navigation and role links
-│       ├── features/
-│       │   ├── appointments/
-│       │   │   ├── Dashboard.jsx         # Patient dashboard
-│       │   │   ├── AppointmentsOnly.jsx  # Patient appointment list
-│       │   │   ├── StaffPanel.jsx        # Staff clinic schedule
-│       │   │   └── appointmentsSlice.js  # Appointment state and API calls
-│       │   └── auth/                     # Login, registration, reset flows
-│       └── routes/                       # Protected and role-based routes
+│   ├── src/
+│   │   ├── api/axios.js
+│   │   ├── app/store.js
+│   │   ├── components/Navbar.jsx
+│   │   ├── features/
+│   │   │   ├── appointments/
+│   │   │   └── auth/
+│   │   ├── routes/
+│   │   └── styles.css
+│   └── package.json
 ├── server/
-│   ├── middleware/                       # Auth, role, and security middleware
-│   ├── models/                           # User and Appointment schemas
-│   ├── routes/                           # Auth, patient, and staff APIs
-│   └── server.js                         # Express entrypoint
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── index.js
+│   └── package.json
+├── ScreenShots/
 └── README.md
 ```
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
 - Node.js 18 or newer
-- MongoDB running locally, or a MongoDB Atlas connection string
+- MongoDB locally or an Atlas connection string
 
-### 1. Configure the server
+### 1. Configure the backend
 
 ```bash
 cd server
 npm install
 ```
 
-Create `server/.env`:
+Create `server/.env` from `.env.example`:
 
 ```env
 PORT=5000
@@ -198,9 +145,9 @@ Start the API:
 npm run dev
 ```
 
-The API runs at `http://localhost:5000`.
+The API will be available at `http://localhost:5000`.
 
-### 2. Start the frontend
+### 2. Configure the frontend
 
 Open a second terminal:
 
@@ -210,13 +157,21 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` in the browser.
+Open `http://localhost:5173`.
 
-> Keep the host consistent. Use `localhost` for both the frontend and API configuration; switching between `localhost` and `127.0.0.1` creates separate browser cookie scopes.
+For local frontend setup, create `client/.env` if needed:
 
-## Creating a Staff Account
+```env
+VITE_API_URL=http://localhost:5000
+```
 
-Registration creates patient accounts by default. To test the staff workflow, update an existing user in MongoDB:
+> Use the same host for the frontend and API configuration. Mixing `localhost` and `127.0.0.1` can place authentication cookies in a separate browser cookie scope.
+
+---
+
+## Staff Account Setup
+
+New accounts are registered with the `patient` role. To test the staff workflow, set an existing account's role in MongoDB:
 
 ```js
 db.users.updateOne(
@@ -225,7 +180,9 @@ db.users.updateOne(
 )
 ```
 
-Sign out and sign in again after changing the role so the new JWT contains `role: "staff"`. The Clinic schedule link will then appear in the navbar.
+Sign out and sign in again after changing the role. The staff schedule link will then appear in the navigation bar.
+
+---
 
 ## API Overview
 
@@ -237,7 +194,7 @@ Sign out and sign in again after changing the role so the new JWT contains `role
 | `POST` | `/api/auth/login` | Sign in and set the auth cookie |
 | `GET` | `/api/auth/me` | Restore the current session |
 | `POST` | `/api/auth/logout` | Clear the auth cookie |
-| `POST` | `/api/auth/forgot-password` | Create a 15-minute reset token |
+| `POST` | `/api/auth/forgot-password` | Request a password reset |
 | `POST` | `/api/auth/reset-password/:raw` | Set a new password |
 
 ### Appointments
@@ -250,19 +207,41 @@ Sign out and sign in again after changing the role so the new JWT contains `role
 | `GET` | `/api/staff/appointments` | Staff only |
 | `PATCH` | `/api/staff/appointments/:id/status` | Staff only |
 
-Health check:
+### Health Check
 
 ```text
 GET http://localhost:5000/api/health
 ```
 
-## Session and Security Notes
+---
 
-- Authentication cookies are HttpOnly and are sent by Axios with `withCredentials: true`.
-- The frontend calls `/api/auth/me` after a full page reload to restore the Redux auth state.
-- Do not store `JWT_SECRET` or database credentials in source control.
-- Password reset records store only a SHA-256 token hash and an expiration date.
-- Authentication routes are rate-limited, and request data is sanitized against NoSQL injection.
+## Screenshots
+
+### Login
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/Login_Page.png" alt="Medi Track login page" width="900">
+</div>
+
+### Patient Dashboard
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/Dashboard.png" alt="Medi Track patient dashboard" width="900">
+</div>
+
+### My Appointments
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/My_Appointments.png" alt="Medi Track appointments" width="900">
+</div>
+
+### Staff Clinic Schedule
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/Staff_Approving.png" alt="Medi Track staff approval screen" width="900">
+</div>
+
+---
 
 ## Validation
 
@@ -273,60 +252,21 @@ cd client
 npm run build
 ```
 
-Check the server entrypoint:
+Check the backend entrypoint:
 
 ```bash
-node --check server/server.js
+cd server
+node --check index.js
 ```
 
-## Troubleshooting
-
-| Symptom | Check |
-| --- | --- |
-| Login returns `Invalid credentials` | Confirm the email, password, and MongoDB user record |
-| Login disappears after reload | Confirm the API is running and use the same `localhost` host consistently |
-| Patient request does not save | Confirm MongoDB is running and `MONGO_URI` is reachable |
-| Clinic schedule link is missing | Confirm the account has `role: "staff"`, then sign in again |
-| Clinic schedule is empty | Confirm the patient request was saved and the staff account can access `/api/staff/appointments` |
+---
 
 ## License
 
 No license has been specified for this project.
 
-## Product Tour
+<div align="center">
 
-The screenshots follow the same path a user takes through the portal.
+**Built for clear appointments, calmer clinics, and better patient follow-up.**
 
-### 1 · Login
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/Login_Page.png" alt="MediTrack login page" width="880">
-</p>
-
-<p align="center"><em>Secure entry for patients and staff</em></p>
-
-### 2 · Dashboard
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/Dashboard.png" alt="MediTrack dashboard" width="880">
-</p>
-
-<p align="center"><em>Create a new appointment request</em></p>
-
-### 3 · My Appointments
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/My_Appointments.png" alt="MediTrack my appointments" width="880">
-</p>
-
-<p align="center"><em>Track personal requests and statuses</em></p>
-
-### 4 · Staff Clinic Schedule
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/simplysaadali/Medi_Track/main/ScreenShots/Staff_Approving.png" alt="MediTrack staff schedule" width="880">
-</p>
-
-<p align="center"><em>Review, confirm, or cancel clinic requests</em></p>
-
-> The screenshots are served directly from the `ScreenShots/` folder on the `main` branch via raw.githubusercontent.com, so they render wherever this README is viewed (GitHub, npm, editors, etc.), not just on the GitHub repo page.
+</div>
